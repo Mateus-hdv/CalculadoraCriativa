@@ -1,0 +1,113 @@
+
+/* ======== RESET BÁSICO ======== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Orbitron', sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #0a0a0a 0%, #1a1a1a 100%);
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ======== CALCULADORA ======== */
+.app.dark .calculator {
+  background: linear-gradient(145deg, #0f172a, #1e293b);
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+}
+
+.app.light .calculator {
+  background: linear-gradient(145deg, #e2e8f0, #cbd5e1);
+  color: #1e293b;
+}
+
+.calculator {
+  width: 360px;
+  border-radius: 16px;
+  padding: 24px;
+  transition: all 0.4s ease;
+  transform: perspective(800px) rotateX(5deg);
+}
+
+/* ======== DISPLAY ======== */
+.display {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 16px;
+  border-radius: 12px;
+  text-align: right;
+  box-shadow: inset 0 0 10px rgba(0, 255, 255, 0.1);
+  margin-bottom: 16px;
+}
+
+.expression {
+  font-size: 22px;
+  opacity: 0.8;
+}
+
+.result {
+  font-size: 32px;
+  font-weight: bold;
+  margin-top: 8px;
+  color: #00fff0;
+}
+
+/* ======== BOTÕES ======== */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.keypad button {
+  background: #1e293b;
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 20px;
+  padding: 14px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 4px 0 #0f172a;
+}
+
+.keypad button:hover {
+  background: #00fff0;
+  color: #000;
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #00fff0;
+}
+
+.keypad button:active {
+  transform: scale(0.95);
+}
+
+/* ======== TEMA ======== */
+.theme-toggle {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+
+.theme-toggle input {
+  accent-color: #00fff0;
+}
+
+.theme-toggle span {
+  font-size: 22px;
+}
+
+@keyframes glow {
+  0% { box-shadow: 0 0 5px #00fff0, 0 0 10px #00fff0; }
+  50% { box-shadow: 0 0 20px #00fff0, 0 0 30px #00fff0; }
+  100% { box-shadow: 0 0 5px #00fff0, 0 0 10px #00fff0; }
+}
+
+.result {
+  animation: glow 1.5s infinite alternate;
+}
